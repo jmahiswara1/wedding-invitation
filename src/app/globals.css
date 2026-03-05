@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-cormorant);
+  --font-script: var(--font-great-vibes);
+
+  --color-primary: #8b1a1a;
+  --color-secondary: #c41e3a;
+  --color-accent: #d4a853;
+  --color-background: #faf7f2;
+  --color-surface: #ffffff;
+  --color-text: #2c1810;
+}
+
+:root {
+  --background: #faf7f2;
+  --foreground: #2c1810;
+}
+
+/* Dark mode fallback, although for wedding invitations light theme is often preferred */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a0f0a;
+    --foreground: #faf7f2;
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-serif);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-secondary);
+}
+
+/* Base styles for Framer Motion reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
